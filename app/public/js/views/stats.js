@@ -9,7 +9,7 @@ const DIRECTION_LABELS = { eng2kor: '영 → 한', kor2eng: '한 → 영', mix: 
 // 통계 데이터를 블록으로 그린다. 읽기 전용이므로 버튼이 없다.
 export function renderStatsBlock(container, data) {
   const { progress, quiz, topWrong } = data;
-  const accuracy = quiz.accuracy === null ? '시험 기록 없음' : `${quiz.accuracy}%`;
+  const accuracy = quiz.accuracy === null ? '기록 없음' : `${quiz.accuracy}%`;
   const stat = (label, value) => h('div', { class: 'stat' }, h('div', { class: 'muted' }, label), h('div', { class: 'value' }, value));
 
   const recentRows = quiz.recent.map((row) =>
@@ -50,6 +50,6 @@ export function renderStatsBlock(container, data) {
 export async function renderStats(main) {
   const data = await api('GET', 'api/stats/me');
   const container = h('div');
-  main.replaceChildren(h('h2', null, '학습 통계'), container);
+  main.replaceChildren(h('div', { class: 'panel' }, h('h2', null, '학습 통계'), container));
   renderStatsBlock(container, data);
 }

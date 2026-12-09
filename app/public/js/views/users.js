@@ -7,7 +7,7 @@ import { renderStatsBlock } from './stats.js';
 
 export async function renderUsers(main) {
   const { items } = await api('GET', 'api/users');
-  const detail = h('div', { class: 'panel' }, message('왼쪽에서 사용자를 고르면 학습 통계를 볼 수 있습니다.'));
+  const detail = h('div', { class: 'panel' }, message('위 목록에서 사용자를 고르면 학습 통계를 볼 수 있습니다.'));
   const list = items.length
     ? h(
         'div',
