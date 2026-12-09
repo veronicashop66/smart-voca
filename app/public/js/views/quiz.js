@@ -25,7 +25,7 @@ function renderSetup(main, settings) {
     start.disabled = true;
     error.replaceChildren();
     try {
-      const quiz = await api('POST', '/api/quiz/start', {
+      const quiz = await api('POST', 'api/quiz/start', {
         count: Number(count.value),
         direction: direction.value,
         format: format.value,
@@ -94,7 +94,7 @@ function renderQuestions(main, quiz) {
     });
     submit.disabled = true;
     try {
-      const result = await api('POST', `/api/quiz/${quiz.quizId}/submit`, { answers });
+      const result = await api('POST', `api/quiz/${quiz.quizId}/submit`, { answers });
       renderResult(main, result);
     } catch (err) {
       submit.disabled = false;
@@ -135,6 +135,6 @@ function renderResult(main, result) {
 }
 
 export async function renderQuiz(main) {
-  const settings = await api('GET', '/api/settings');
+  const settings = await api('GET', 'api/settings');
   renderSetup(main, settings);
 }

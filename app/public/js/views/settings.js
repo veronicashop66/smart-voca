@@ -12,7 +12,7 @@ function selectWith(options, value) {
 }
 
 export async function renderSettings(main) {
-  const settings = await api('GET', '/api/settings');
+  const settings = await api('GET', 'api/settings');
   const dailyCount = h('input', { type: 'number', min: 1, max: 100, value: settings.dailyCount, style: 'width: 80px' });
   const reviewPercent = h('input', { type: 'number', min: 0, max: 100, value: settings.reviewPercent, style: 'width: 80px' });
   const quizCount = h('input', { type: 'number', min: 1, max: 100, value: settings.quizCount, style: 'width: 80px' });
@@ -25,7 +25,7 @@ export async function renderSettings(main) {
   save.addEventListener('click', async () => {
     feedback.replaceChildren();
     try {
-      await api('PUT', '/api/settings', {
+      await api('PUT', 'api/settings', {
         dailyCount: Number(dailyCount.value),
         reviewPercent: Number(reviewPercent.value),
         quizCount: Number(quizCount.value),

@@ -6,7 +6,7 @@ import { api } from '../api.js';
 import { renderStatsBlock } from './stats.js';
 
 export async function renderUsers(main) {
-  const { items } = await api('GET', '/api/users');
+  const { items } = await api('GET', 'api/users');
   const detail = h('div', { class: 'panel' }, message('왼쪽에서 사용자를 고르면 학습 통계를 볼 수 있습니다.'));
   const list = items.length
     ? h(
@@ -17,7 +17,7 @@ export async function renderUsers(main) {
           button.addEventListener('click', async () => {
             detail.replaceChildren(message('불러오는 중…'));
             try {
-              const data = await api('GET', `/api/users/${item.id}/stats`);
+              const data = await api('GET', `api/users/${item.id}/stats`);
               const box = h('div');
               detail.replaceChildren(
                 h('h2', null, `${data.username} 님의 학습 통계`),

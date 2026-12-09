@@ -48,7 +48,7 @@ export function renderStatsBlock(container, data) {
 }
 
 export async function renderStats(main) {
-  const data = await api('GET', '/api/stats/me');
+  const data = await api('GET', 'api/stats/me');
   const container = h('div');
   main.replaceChildren(h('h2', null, '학습 통계'), container);
   renderStatsBlock(container, data);

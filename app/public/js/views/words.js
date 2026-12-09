@@ -16,7 +16,7 @@ export async function renderWords(main) {
 
   async function loadList() {
     const params = new URLSearchParams({ q: state.q, offset: state.offset, limit: PAGE_SIZE });
-    const data = await api('GET', `/api/words?${params}`);
+    const data = await api('GET', `api/words?${params}`);
     const rows = data.items.map((item) => editableRow(item));
     listBox.replaceChildren(
       data.items.length === 0
@@ -61,7 +61,7 @@ export async function renderWords(main) {
     const save = h('button', { class: 'primary' }, '저장');
     save.addEventListener('click', async () => {
       try {
-        await api('PUT', `/api/words/${item.id}`, { word: word.value, meaning: meaning.value });
+        await api('PUT', `api/words/${item.id}`, { word: word.value, meaning: meaning.value });
         await loadList();
       } catch (error) {
         showFeedback(message(error.message, 'error'));
@@ -77,7 +77,7 @@ export async function renderWords(main) {
   async function remove(item) {
     if (!confirm(`'${item.word}' 단어를 삭제할까요? 이 단어의 암기 기록은 함께 지워지고, 시험 기록에는 단어 이름만 남습니다.`)) return;
     try {
-      await api('DELETE', `/api/words/${item.id}`);
+      await api('DELETE', `api/words/${item.id}`);
       showFeedback(message('삭제했습니다.', 'ok'));
       await loadList();
     } catch (error) {
@@ -98,7 +98,7 @@ export async function renderWords(main) {
   const addButton = h('button', { class: 'primary' }, '등록');
   addButton.addEventListener('click', async () => {
     try {
-      await api('POST', '/api/words', { word: addWord.value, meaning: addMeaning.value });
+      await api('POST', 'api/words', { word: addWord.value, meaning: addMeaning.value });
       addWord.value = '';
       addMeaning.value = '';
       showFeedback(message('등록했습니다.', 'ok'));
@@ -114,7 +114,7 @@ export async function renderWords(main) {
     if (!file) return;
     try {
       const text = await file.text();
-      const result = await api('POST', '/api/words/import', { text });
+      const result = await api('POST', 'api/words/import', { text });
       const errors = result.errors.slice(0, 10).map((err) => h('li', null, `${err.row}행: ${err.reason}`));
       showFeedback(
         h(

@@ -27,7 +27,7 @@ function card(item) {
 }
 
 export async function renderStudy(main) {
-  const today = await api('GET', '/api/study/today');
+  const today = await api('GET', 'api/study/today');
   if (today.finished) {
     const text =
       today.totalDays === 0
@@ -43,7 +43,7 @@ export async function renderStudy(main) {
   finish.addEventListener('click', async () => {
     finish.disabled = true;
     try {
-      const result = await api('POST', '/api/study/complete', {
+      const result = await api('POST', 'api/study/complete', {
         day: today.day,
         wordIds: today.items.map((item) => item.id),
       });

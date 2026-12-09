@@ -52,7 +52,7 @@ function renderNav() {
 }
 
 async function loadUser() {
-  state.user = await api('GET', '/api/auth/me');
+  state.user = await api('GET', 'api/auth/me');
   renderNav();
 }
 

@@ -29,15 +29,15 @@ export async function renderAccount(main, { user, refreshUser }) {
     };
     main.replaceChildren(
       h('p', { class: 'muted' }, '지금은 게스트로 사용 중입니다. 가입하거나 로그인하면 계정별로 기록이 나뉩니다.'),
-      credentialForm('로그인', '로그인', '/api/auth/login', afterLogin),
-      credentialForm('회원 가입', '가입하기', '/api/auth/register', afterLogin),
+      credentialForm('로그인', '로그인', 'api/auth/login', afterLogin),
+      credentialForm('회원 가입', '가입하기', 'api/auth/register', afterLogin),
     );
     return;
   }
 
   const logout = h('button', { class: 'danger' }, '로그아웃');
   logout.addEventListener('click', async () => {
-    await api('POST', '/api/auth/logout', {});
+    await api('POST', 'api/auth/logout', {});
     await refreshUser();
     location.hash = '#study';
   });
